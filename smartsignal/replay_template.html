@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSignal Replay</title>
+<style>
+  :root { --bg:#f5f6f8; --panel:#fff; --text:#1d2330; --muted:#677085; --border:#e2e5ea; --road:#d9dde4; --edge:#c5cad3;
+          --car:#3b82f6; --stopped:#e4572e; --green:#16a34a; --red:#dc2626; --amber:#f59e0b; --accent:#4f46e5; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e1116; --panel:#161a22; --text:#e5e8ee; --muted:#98a1b3; --border:#283041; --road:#2b3242; --edge:#3a4356;
+            --car:#60a5fa; --stopped:#f87171; --green:#22c55e; --red:#ef4444; --amber:#fbbf24; --accent:#818cf8; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:18px 20px 6px; max-width:1400px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0; }
+  .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 20px; max-width:1400px; margin:0 auto; }
+  button, select { font:inherit; padding:6px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; min-width:84px; }
+  input[type=range] { flex:1; min-width:160px; accent-color:var(--accent); }
+  .clock { font-variant-numeric: tabular-nums; color:var(--muted); min-width:110px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; padding:6px 20px 20px; max-width:1400px; margin:0 auto; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .panel h2 { font-size:15px; margin:0 0 8px; display:flex; justify-content:space-between; gap:8px; }
+  .panel h2 .tag { font-size:12px; font-weight:600; color:var(--muted); }
+  canvas { width:100%; aspect-ratio:1/1; display:block; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+  .stat { background:var(--bg); border-radius:8px; padding:6px 8px; }
+  .stat b { display:block; font-size:18px; font-variant-numeric: tabular-nums; }
+  .stat span { color:var(--muted); font-size:11.5px; }
+  .final { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  .best { color:var(--green); font-weight:700; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12.5px; padding:0 20px 18px; max-width:1400px; margin:0 auto; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SmartSignal: the same traffic, three ways to run the lights</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div class="controls">
+  <button id="play" class="primary">Play</button>
+  <select id="speed" aria-label="Speed"><option value="1">1x</option><option value="5">5x</option><option value="10" selected>10x</option><option value="30">30x</option></select>
+  <input id="scrub" type="range" min="0" value="0" aria-label="Time">
+  <span class="clock" id="clock"></span>
+</div>
+<div class="grid" id="panels"></div>
+<div class="legend">
+  <span><i style="background:var(--car)"></i>moving</span>
+  <span><i style="background:var(--stopped)"></i>stopped at a red light</span>
+  <span><i style="background:var(--green)"></i>green</span>
+  <span><i style="background:var(--amber)"></i>yellow</span>
+  <span><i style="background:var(--red)"></i>red</span>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent)
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()
+const PH = [[[0, 2], 0], [[0, 2], 1], [[1, 3], 0], [[1, 3], 1]]       // phase -> (headings, lane group)
+const DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]]                       // N E S W as screen vectors
+const T = D.seconds
+let t = 0, playing = false, last = 0
+
+document.getElementById('sub').textContent =
+  `${D.net.rows}x${D.net.cols} city grid · demand: ${D.pattern} · ${Math.round(T / 60)} simulated minutes. Same cars, same seed, only the traffic-light controller differs.`
+const bestIdx = D.runs.reduce((b, r, i) => r.summary.avg_travel_time < D.runs[b].summary.avg_travel_time ? i : b, 0)
+
+const panels = D.runs.map((run, i) => {
+  const el = document.createElement('div')
+  el.className = 'panel'
+  const tag = run.name.includes('RL') ? 'learned policy' : run.name === 'Actuated' ? 'sensor-based' : 'timetable'
+  el.innerHTML = `<h2>${run.name}<span class="tag">${tag}</span></h2><canvas></canvas>
+    <div class="stats"><div class="stat"><b data-k="stopped">0</b><span>stopped now</span></div>
+    <div class="stat"><b data-k="done">0</b><span>trips finished</span></div>
+    <div class="stat"><b data-k="avg">-</b><span>avg trip so far</span></div></div>
+    <div class="final">Over the whole run: average trip <span class="${i === bestIdx ? 'best' : ''}">${run.summary.avg_travel_time.toFixed(1)} s</span>, stopped ${run.summary.avg_delay.toFixed(1)} s per car</div>`
+  document.getElementById('panels').appendChild(el)
+  return { run, canvas: el.querySelector('canvas'), el }
+})
+
+function geometry(W) {
+  const { rows, cols } = D.net
+  const pad = W * 0.11, span = Math.max(rows, cols)
+  const step = (W - 2 * pad) / Math.max(1, span - 1 || 1)
+  const cx = (c) => pad + (span === 1 ? (W - 2 * pad) / 2 : c * step) + (span - cols) * step / 2
+  const cy = (r) => pad + (span === 1 ? (W - 2 * pad) / 2 : r * step) + (span - rows) * step / 2
+  return { pad, step: span === 1 ? W * 0.4 : step, cx, cy }
+}
+
+function nodePos(g, id) { const c = id % D.net.cols, r = Math.floor(id / D.net.cols); return [g.cx(c), g.cy(r)] }
+
+function linkEnds(g, link) {
+  const [src, dst, h] = link
+  const d = DIR[h]
+  const reach = Math.min(g.step, g.pad * 1.6) * 0.95
+  let a, b
+  if (dst !== null) b = nodePos(g, dst)
+  if (src !== null) a = nodePos(g, src)
+  if (a === undefined) a = [b[0] - d[0] * reach, b[1] - d[1] * reach]
+  if (b === undefined) b = [a[0] + d[0] * reach, a[1] + d[1] * reach]
+  return [a, b]
+}
+
+function draw(p) {
+  const cv = p.canvas, dpr = window.devicePixelRatio || 1
+  const W = cv.clientWidth
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr) }
+  const ctx = cv.getContext('2d')
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx.clearRect(0, 0, W, W)
+  const g = geometry(W)
+  const lane = Math.max(2.2, g.step * 0.035), box = lane * 3.2
+  const [sig, links] = p.run.frames[Math.min(t, p.run.frames.length - 1)]
+  // roads
+  ctx.lineCap = 'butt'
+  for (const L of D.net.links) {
+    const [a, b] = linkEnds(g, L), n = [-DIR[L[2]][1], DIR[L[2]][0]]
+    ctx.strokeStyle = css('--road'); ctx.lineWidth = lane * 3
+    ctx.beginPath(); ctx.moveTo(a[0] + n[0] * lane * 1.6, a[1] + n[1] * lane * 1.6); ctx.lineTo(b[0] + n[0] * lane * 1.6, b[1] + n[1] * lane * 1.6); ctx.stroke()
+  }
+  for (let id = 0; id < D.net.rows * D.net.cols; id++) {
+    const [x, y] = nodePos(g, id)
+    ctx.fillStyle = css('--edge'); ctx.fillRect(x - box, y - box, 2 * box, 2 * box)
+  }
+  // vehicles
+  const car = lane * 0.9
+  D.net.links.forEach((L, li) => {
+    const rec = links[li]
+    if (!rec) return
+    const [a, b] = linkEnds(g, L), d = DIR[L[2]], n = [-d[1], d[0]]
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const stopAt = L[1] === null ? len : len - box - 2
+    const startAt = L[0] === null ? 0 : box + 2
+    const at = (dist, off) => [a[0] + d[0] * dist + n[0] * off, a[1] + d[1] * dist + n[1] * off]
+    ctx.fillStyle = css('--car')
+    for (let k = 2; k < rec.length; k++) {
+      const [x, y] = at(startAt + (stopAt - startAt) * rec[k] / 20, lane * 1.6)
+      ctx.fillRect(x - car / 2, y - car / 2, car, car)
+    }
+    ctx.fillStyle = css('--stopped')
+    const gap = car * 1.25
+    for (const [grp, off] of [[0, lane * 2.3], [1, lane * 0.9]]) {
+      const q = rec[grp], show = Math.min(q, Math.floor((stopAt - startAt) / gap))
+      for (let k = 0; k < show; k++) {
+        const [x, y] = at(stopAt - k * gap - car / 2, off)
+        ctx.fillRect(x - car / 2, y - car / 2, car, car)
+      }
+    }
+  })
+  // signal heads: two lamps per approach (straight+right, left)
+  for (let id = 0; id < D.net.rows * D.net.cols; id++) {
+    const [x, y] = nodePos(g, id)
+    const s = +sig[id], yellow = s >= 4, phase = s % 4
+    for (let h = 0; h < 4; h++) {
+      const d = DIR[h], n = [-d[1], d[0]]
+      for (const [grp, off] of [[0, lane * 2.3], [1, lane * 0.9]]) {
+        const on = PH[phase][0].includes(h) && PH[phase][1] === grp
+        ctx.fillStyle = on ? (yellow ? css('--amber') : css('--green')) : css('--red')
+        const px = x - d[0] * (box + 1) + n[0] * off, py = y - d[1] * (box + 1) + n[1] * off
+        ctx.beginPath(); ctx.arc(px, py, lane * 0.55, 0, Math.PI * 2); ctx.fill()
+      }
+    }
+  }
+  const st = p.run.stats[Math.min(t, p.run.stats.length - 1)]
+  p.el.querySelector('[data-k=stopped]').textContent = st[0]
+  p.el.querySelector('[data-k=done]').textContent = st[1].toLocaleString()
+  p.el.querySelector('[data-k=avg]').textContent = st[2] ? st[2].toFixed(0) + ' s' : '-'
+}
+
+const scrub = document.getElementById('scrub')
+scrub.max = T - 1
+function render() {
+  panels.forEach(draw)
+  scrub.value = t
+  const m = Math.floor(t / 60), s = t % 60
+  document.getElementById('clock').textContent = `t = ${m}:${String(s).padStart(2, '0')} / ${Math.floor(T / 60)}:00`
+}
+function loop(now) {
+  if (playing) {
+    const speed = +document.getElementById('speed').value
+    if (now - last >= 1000 / speed) { t = Math.min(T - 1, t + 1); last = now; render(); if (t >= T - 1) toggle(false) }   // one simulated second per frame
+  }
+  requestAnimationFrame(loop)
+}
+function toggle(on = !playing) {
+  playing = on
+  document.getElementById('play').textContent = on ? 'Pause' : 'Play'
+  if (on && t >= T - 1) t = 0
+}
+document.getElementById('play').onclick = () => toggle()
+scrub.oninput = () => { t = +scrub.value; render() }
+window.addEventListener('resize', render)
+render()
+requestAnimationFrame(loop)
+</script>
+</body>
+</html>

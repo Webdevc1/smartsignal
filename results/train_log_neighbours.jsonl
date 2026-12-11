@@ -1,0 +1,162 @@
+validation score to beat (Actuated): 96.3 s average travel time
+{"episode": 1, "eps": 1.0, "demand": "random", "return": -3460.4, "td_error": 0.3249, "travel": 347.2}
+{"episode": 2, "eps": 0.99, "demand": "surge", "return": -4231.1, "td_error": 0.2765, "travel": 340.4}
+{"episode": 3, "eps": 0.98, "demand": "arterial", "return": -4456.5, "td_error": 0.3392, "travel": 383.2}
+{"episode": 4, "eps": 0.969, "demand": "uniform", "return": -3933.7, "td_error": 0.3672, "travel": 295.3}
+{"episode": 5, "eps": 0.959, "demand": "arterial", "return": -4851.5, "td_error": 0.4507, "travel": 353.8, "validation": 426.0, "saved": true}
+{"episode": 6, "eps": 0.949, "demand": "surge", "return": -2319.3, "td_error": 0.4827, "travel": 260.4}
+{"episode": 7, "eps": 0.939, "demand": "arterial", "return": -5474.1, "td_error": 0.5071, "travel": 423.2}
+{"episode": 8, "eps": 0.929, "demand": "surge", "return": -1674.1, "td_error": 0.5399, "travel": 228.7}
+{"episode": 9, "eps": 0.918, "demand": "random", "return": -4856.4, "td_error": 0.5595, "travel": 354.4}
+{"episode": 10, "eps": 0.908, "demand": "uniform", "return": -2653.8, "td_error": 0.6078, "travel": 229.3, "validation": 201.4, "saved": true}
+{"episode": 11, "eps": 0.898, "demand": "surge", "return": -1608.7, "td_error": 0.6345, "travel": 210.6}
+{"episode": 12, "eps": 0.888, "demand": "arterial", "return": -4008.4, "td_error": 0.6567, "travel": 280.5}
+{"episode": 13, "eps": 0.877, "demand": "random", "return": -1836.7, "td_error": 0.67, "travel": 198.2}
+{"episode": 14, "eps": 0.867, "demand": "random", "return": -2504.6, "td_error": 0.6885, "travel": 230.8}
+{"episode": 15, "eps": 0.857, "demand": "uniform", "return": -2209.6, "td_error": 0.7011, "travel": 202.1, "validation": 119.1, "saved": true}
+{"episode": 16, "eps": 0.847, "demand": "arterial", "return": -5002.2, "td_error": 0.7031, "travel": 358.8}
+{"episode": 17, "eps": 0.837, "demand": "surge", "return": -1707.7, "td_error": 0.7087, "travel": 205.3}
+{"episode": 18, "eps": 0.826, "demand": "arterial", "return": -2460.1, "td_error": 0.6911, "travel": 223.7}
+{"episode": 19, "eps": 0.816, "demand": "uniform", "return": -1938.1, "td_error": 0.6994, "travel": 180.7}
+{"episode": 20, "eps": 0.806, "demand": "surge", "return": -925.8, "td_error": 0.6914, "travel": 151.8, "validation": 110.6, "saved": true}
+{"episode": 21, "eps": 0.796, "demand": "arterial", "return": -5266.7, "td_error": 0.6883, "travel": 343.5}
+{"episode": 22, "eps": 0.786, "demand": "random", "return": -2010.0, "td_error": 0.6838, "travel": 195.7}
+{"episode": 23, "eps": 0.775, "demand": "arterial", "return": -4746.5, "td_error": 0.694, "travel": 294.3}
+{"episode": 24, "eps": 0.765, "demand": "random", "return": -971.4, "td_error": 0.7077, "travel": 140.4}
+{"episode": 25, "eps": 0.755, "demand": "surge", "return": -1484.2, "td_error": 0.6859, "travel": 192.8, "validation": 98.5, "saved": true}
+{"episode": 26, "eps": 0.745, "demand": "arterial", "return": -1893.4, "td_error": 0.6765, "travel": 178.3}
+{"episode": 27, "eps": 0.735, "demand": "arterial", "return": -1824.7, "td_error": 0.6774, "travel": 182.5}
+{"episode": 28, "eps": 0.724, "demand": "uniform", "return": -407.4, "td_error": 0.6629, "travel": 111.5}
+{"episode": 29, "eps": 0.714, "demand": "arterial", "return": -1186.0, "td_error": 0.6313, "travel": 147.5}
+{"episode": 30, "eps": 0.704, "demand": "uniform", "return": -321.3, "td_error": 0.6243, "travel": 105.6, "validation": 102.3}
+{"episode": 31, "eps": 0.694, "demand": "arterial", "return": -2703.9, "td_error": 0.6104, "travel": 204.0}
+{"episode": 32, "eps": 0.684, "demand": "uniform", "return": -687.8, "td_error": 0.6096, "travel": 121.7}
+{"episode": 33, "eps": 0.673, "demand": "uniform", "return": -1308.4, "td_error": 0.6038, "travel": 146.5}
+{"episode": 34, "eps": 0.663, "demand": "arterial", "return": -2507.1, "td_error": 0.5941, "travel": 197.3}
+{"episode": 35, "eps": 0.653, "demand": "uniform", "return": -2384.6, "td_error": 0.5994, "travel": 179.9, "validation": 101.3}
+{"episode": 36, "eps": 0.643, "demand": "random", "return": -851.5, "td_error": 0.5834, "travel": 128.7}
+{"episode": 37, "eps": 0.633, "demand": "uniform", "return": -432.8, "td_error": 0.5755, "travel": 109.5}
+{"episode": 38, "eps": 0.622, "demand": "surge", "return": -706.4, "td_error": 0.5602, "travel": 128.8}
+{"episode": 39, "eps": 0.612, "demand": "uniform", "return": -1249.5, "td_error": 0.5424, "travel": 137.4}
+{"episode": 40, "eps": 0.602, "demand": "arterial", "return": -1259.5, "td_error": 0.5406, "travel": 137.3, "validation": 99.1}
+{"episode": 41, "eps": 0.592, "demand": "arterial", "return": -1565.5, "td_error": 0.547, "travel": 153.8}
+{"episode": 42, "eps": 0.581, "demand": "uniform", "return": -1215.7, "td_error": 0.5635, "travel": 133.0}
+{"episode": 43, "eps": 0.571, "demand": "arterial", "return": -975.3, "td_error": 0.5772, "travel": 129.8}
+{"episode": 44, "eps": 0.561, "demand": "random", "return": -419.0, "td_error": 0.5511, "travel": 108.2}
+{"episode": 45, "eps": 0.551, "demand": "random", "return": -1179.7, "td_error": 0.5502, "travel": 140.9, "validation": 100.4}
+{"episode": 46, "eps": 0.541, "demand": "surge", "return": -688.1, "td_error": 0.5422, "travel": 122.1}
+{"episode": 47, "eps": 0.53, "demand": "uniform", "return": -591.7, "td_error": 0.517, "travel": 110.7}
+{"episode": 48, "eps": 0.52, "demand": "surge", "return": -618.2, "td_error": 0.4879, "travel": 116.6}
+{"episode": 49, "eps": 0.51, "demand": "random", "return": -816.1, "td_error": 0.4844, "travel": 124.0}
+{"episode": 50, "eps": 0.5, "demand": "surge", "return": -683.4, "td_error": 0.4994, "travel": 121.6, "validation": 96.5, "saved": true}
+{"episode": 51, "eps": 0.49, "demand": "surge", "return": -452.4, "td_error": 0.4878, "travel": 110.0}
+{"episode": 52, "eps": 0.479, "demand": "arterial", "return": -1017.9, "td_error": 0.476, "travel": 126.4}
+{"episode": 53, "eps": 0.469, "demand": "random", "return": -626.7, "td_error": 0.4751, "travel": 112.7}
+{"episode": 54, "eps": 0.459, "demand": "random", "return": -569.3, "td_error": 0.4583, "travel": 107.3}
+{"episode": 55, "eps": 0.449, "demand": "random", "return": -418.7, "td_error": 0.4498, "travel": 103.3, "validation": 94.6, "saved": true}
+{"episode": 56, "eps": 0.439, "demand": "arterial", "return": -794.6, "td_error": 0.4441, "travel": 116.3}
+{"episode": 57, "eps": 0.428, "demand": "random", "return": -1005.2, "td_error": 0.4623, "travel": 124.2}
+{"episode": 58, "eps": 0.418, "demand": "uniform", "return": -1047.9, "td_error": 0.4632, "travel": 122.6}
+{"episode": 59, "eps": 0.408, "demand": "surge", "return": -398.0, "td_error": 0.4631, "travel": 105.5}
+{"episode": 60, "eps": 0.398, "demand": "uniform", "return": -1033.7, "td_error": 0.4647, "travel": 120.3, "validation": 97.4}
+{"episode": 61, "eps": 0.388, "demand": "uniform", "return": -390.3, "td_error": 0.4729, "travel": 99.8}
+{"episode": 62, "eps": 0.377, "demand": "random", "return": -378.1, "td_error": 0.4592, "travel": 98.0}
+{"episode": 63, "eps": 0.367, "demand": "uniform", "return": -1129.6, "td_error": 0.4623, "travel": 121.4}
+{"episode": 64, "eps": 0.357, "demand": "uniform", "return": -253.8, "td_error": 0.4726, "travel": 94.2}
+{"episode": 65, "eps": 0.347, "demand": "arterial", "return": -843.0, "td_error": 0.4623, "travel": 114.0, "validation": 94.4, "saved": true}
+{"episode": 66, "eps": 0.336, "demand": "uniform", "return": -451.2, "td_error": 0.4668, "travel": 99.7}
+{"episode": 67, "eps": 0.326, "demand": "random", "return": -402.7, "td_error": 0.4633, "travel": 97.0}
+{"episode": 68, "eps": 0.316, "demand": "random", "return": -347.1, "td_error": 0.4543, "travel": 97.5}
+{"episode": 69, "eps": 0.306, "demand": "surge", "return": -375.7, "td_error": 0.4403, "travel": 103.3}
+{"episode": 70, "eps": 0.296, "demand": "arterial", "return": -417.5, "td_error": 0.4237, "travel": 99.5, "validation": 94.9}
+{"episode": 71, "eps": 0.285, "demand": "arterial", "return": -848.8, "td_error": 0.4177, "travel": 112.8}
+{"episode": 72, "eps": 0.275, "demand": "surge", "return": -652.8, "td_error": 0.4278, "travel": 111.3}
+{"episode": 73, "eps": 0.265, "demand": "random", "return": -553.8, "td_error": 0.4242, "travel": 104.4}
+{"episode": 74, "eps": 0.255, "demand": "arterial", "return": -497.2, "td_error": 0.4314, "travel": 100.5}
+{"episode": 75, "eps": 0.245, "demand": "arterial", "return": -391.5, "td_error": 0.4351, "travel": 96.2, "validation": 94.2, "saved": true}
+{"episode": 76, "eps": 0.234, "demand": "surge", "return": -349.6, "td_error": 0.4139, "travel": 98.7}
+{"episode": 77, "eps": 0.224, "demand": "surge", "return": -473.2, "td_error": 0.4143, "travel": 108.4}
+{"episode": 78, "eps": 0.214, "demand": "arterial", "return": -506.5, "td_error": 0.4069, "travel": 100.9}
+{"episode": 79, "eps": 0.204, "demand": "uniform", "return": -251.4, "td_error": 0.3993, "travel": 90.2}
+{"episode": 80, "eps": 0.194, "demand": "uniform", "return": -245.5, "td_error": 0.3922, "travel": 89.9, "validation": 93.8, "saved": true}
+{"episode": 81, "eps": 0.183, "demand": "surge", "return": -309.9, "td_error": 0.3913, "travel": 96.9}
+{"episode": 82, "eps": 0.173, "demand": "surge", "return": -456.4, "td_error": 0.3958, "travel": 102.0}
+{"episode": 83, "eps": 0.163, "demand": "uniform", "return": -520.0, "td_error": 0.4042, "travel": 99.6}
+{"episode": 84, "eps": 0.153, "demand": "uniform", "return": -238.8, "td_error": 0.3919, "travel": 89.3}
+{"episode": 85, "eps": 0.143, "demand": "arterial", "return": -793.9, "td_error": 0.3863, "travel": 106.5, "validation": 95.5}
+{"episode": 86, "eps": 0.132, "demand": "uniform", "return": -147.9, "td_error": 0.3882, "travel": 86.3}
+{"episode": 87, "eps": 0.122, "demand": "arterial", "return": -505.3, "td_error": 0.3866, "travel": 97.9}
+{"episode": 88, "eps": 0.112, "demand": "uniform", "return": -284.0, "td_error": 0.3803, "travel": 91.5}
+{"episode": 89, "eps": 0.102, "demand": "surge", "return": -288.8, "td_error": 0.3756, "travel": 93.2}
+{"episode": 90, "eps": 0.091, "demand": "uniform", "return": -264.3, "td_error": 0.3717, "travel": 91.3, "validation": 93.7, "saved": true}
+{"episode": 91, "eps": 0.081, "demand": "arterial", "return": -379.5, "td_error": 0.3679, "travel": 93.2}
+{"episode": 92, "eps": 0.071, "demand": "uniform", "return": -585.7, "td_error": 0.3796, "travel": 98.2}
+{"episode": 93, "eps": 0.061, "demand": "arterial", "return": -307.9, "td_error": 0.3959, "travel": 91.2}
+{"episode": 94, "eps": 0.051, "demand": "uniform", "return": -657.7, "td_error": 0.404, "travel": 101.1}
+{"episode": 95, "eps": 0.04, "demand": "arterial", "return": -404.2, "td_error": 0.4166, "travel": 92.7, "validation": 93.2, "saved": true}
+{"episode": 96, "eps": 0.03, "demand": "random", "return": -258.0, "td_error": 0.4133, "travel": 88.8}
+{"episode": 97, "eps": 0.02, "demand": "uniform", "return": -629.8, "td_error": 0.4172, "travel": 100.6}
+{"episode": 98, "eps": 0.02, "demand": "arterial", "return": -473.2, "td_error": 0.4197, "travel": 94.7}
+{"episode": 99, "eps": 0.02, "demand": "random", "return": -277.1, "td_error": 0.4328, "travel": 89.3}
+{"episode": 100, "eps": 0.02, "demand": "random", "return": -235.9, "td_error": 0.4253, "travel": 87.9, "validation": 92.4, "saved": true}
+{"episode": 101, "eps": 0.02, "demand": "arterial", "return": -577.1, "td_error": 0.4325, "travel": 98.9}
+{"episode": 102, "eps": 0.02, "demand": "surge", "return": -376.8, "td_error": 0.4407, "travel": 96.2}
+{"episode": 103, "eps": 0.02, "demand": "arterial", "return": -590.5, "td_error": 0.4515, "travel": 98.0}
+{"episode": 104, "eps": 0.02, "demand": "random", "return": -187.4, "td_error": 0.4481, "travel": 86.4}
+{"episode": 105, "eps": 0.02, "demand": "random", "return": -382.7, "td_error": 0.4425, "travel": 93.2, "validation": 93.2}
+{"episode": 106, "eps": 0.02, "demand": "uniform", "return": -125.3, "td_error": 0.4367, "travel": 83.9}
+{"episode": 107, "eps": 0.02, "demand": "uniform", "return": -193.5, "td_error": 0.4151, "travel": 86.1}
+{"episode": 108, "eps": 0.02, "demand": "random", "return": -403.2, "td_error": 0.4056, "travel": 92.9}
+{"episode": 109, "eps": 0.02, "demand": "arterial", "return": -521.4, "td_error": 0.4117, "travel": 96.5}
+{"episode": 110, "eps": 0.02, "demand": "random", "return": -230.9, "td_error": 0.3993, "travel": 87.9, "validation": 93.9}
+{"episode": 111, "eps": 0.02, "demand": "uniform", "return": -401.9, "td_error": 0.394, "travel": 94.3}
+{"episode": 112, "eps": 0.02, "demand": "uniform", "return": -445.7, "td_error": 0.4001, "travel": 94.4}
+{"episode": 113, "eps": 0.02, "demand": "arterial", "return": -442.4, "td_error": 0.4109, "travel": 94.2}
+{"episode": 114, "eps": 0.02, "demand": "random", "return": -454.9, "td_error": 0.4124, "travel": 94.2}
+{"episode": 115, "eps": 0.02, "demand": "arterial", "return": -785.5, "td_error": 0.4221, "travel": 105.3, "validation": 95.0}
+{"episode": 116, "eps": 0.02, "demand": "uniform", "return": -417.6, "td_error": 0.4271, "travel": 91.6}
+{"episode": 117, "eps": 0.02, "demand": "surge", "return": -301.5, "td_error": 0.4337, "travel": 93.9}
+{"episode": 118, "eps": 0.02, "demand": "random", "return": -420.7, "td_error": 0.4363, "travel": 92.0}
+{"episode": 119, "eps": 0.02, "demand": "arterial", "return": -381.0, "td_error": 0.4477, "travel": 92.8}
+{"episode": 120, "eps": 0.02, "demand": "surge", "return": -168.8, "td_error": 0.4483, "travel": 88.3, "validation": 93.2}
+{"episode": 121, "eps": 0.02, "demand": "uniform", "return": -381.5, "td_error": 0.4412, "travel": 92.8}
+{"episode": 122, "eps": 0.02, "demand": "surge", "return": -315.6, "td_error": 0.4324, "travel": 94.0}
+{"episode": 123, "eps": 0.02, "demand": "uniform", "return": -276.3, "td_error": 0.4366, "travel": 88.8}
+{"episode": 124, "eps": 0.02, "demand": "uniform", "return": -105.9, "td_error": 0.4269, "travel": 80.7}
+{"episode": 125, "eps": 0.02, "demand": "arterial", "return": -412.7, "td_error": 0.4137, "travel": 94.2, "validation": 93.1}
+{"episode": 126, "eps": 0.02, "demand": "surge", "return": -316.4, "td_error": 0.4068, "travel": 94.2}
+{"episode": 127, "eps": 0.02, "demand": "uniform", "return": -344.2, "td_error": 0.4039, "travel": 90.8}
+{"episode": 128, "eps": 0.02, "demand": "surge", "return": -386.2, "td_error": 0.3936, "travel": 97.2}
+{"episode": 129, "eps": 0.02, "demand": "arterial", "return": -593.1, "td_error": 0.4015, "travel": 99.2}
+{"episode": 130, "eps": 0.02, "demand": "uniform", "return": -296.0, "td_error": 0.401, "travel": 90.1, "validation": 93.4}
+{"episode": 131, "eps": 0.02, "demand": "arterial", "return": -286.2, "td_error": 0.4003, "travel": 90.9}
+{"episode": 132, "eps": 0.02, "demand": "arterial", "return": -438.6, "td_error": 0.4025, "travel": 93.1}
+{"episode": 133, "eps": 0.02, "demand": "uniform", "return": -564.0, "td_error": 0.4153, "travel": 97.5}
+{"episode": 134, "eps": 0.02, "demand": "random", "return": -682.7, "td_error": 0.4266, "travel": 100.4}
+{"episode": 135, "eps": 0.02, "demand": "arterial", "return": -387.9, "td_error": 0.4414, "travel": 93.2, "validation": 92.3, "saved": true}
+{"episode": 136, "eps": 0.02, "demand": "random", "return": -333.0, "td_error": 0.4469, "travel": 90.6}
+{"episode": 137, "eps": 0.02, "demand": "arterial", "return": -409.0, "td_error": 0.4571, "travel": 93.6}
+{"episode": 138, "eps": 0.02, "demand": "uniform", "return": -583.1, "td_error": 0.4617, "travel": 96.7}
+{"episode": 139, "eps": 0.02, "demand": "uniform", "return": -132.5, "td_error": 0.4592, "travel": 84.0}
+{"episode": 140, "eps": 0.02, "demand": "arterial", "return": -389.0, "td_error": 0.4579, "travel": 91.3, "validation": 93.2}
+{"episode": 141, "eps": 0.02, "demand": "random", "return": -251.2, "td_error": 0.4517, "travel": 88.0}
+{"episode": 142, "eps": 0.02, "demand": "surge", "return": -216.3, "td_error": 0.4448, "travel": 88.6}
+{"episode": 143, "eps": 0.02, "demand": "uniform", "return": -222.4, "td_error": 0.4406, "travel": 87.0}
+{"episode": 144, "eps": 0.02, "demand": "uniform", "return": -469.1, "td_error": 0.4336, "travel": 94.1}
+{"episode": 145, "eps": 0.02, "demand": "surge", "return": -252.8, "td_error": 0.4272, "travel": 94.7, "validation": 93.4}
+{"episode": 146, "eps": 0.02, "demand": "uniform", "return": -440.5, "td_error": 0.4116, "travel": 94.1}
+{"episode": 147, "eps": 0.02, "demand": "surge", "return": -302.9, "td_error": 0.3995, "travel": 92.4}
+{"episode": 148, "eps": 0.02, "demand": "random", "return": -287.0, "td_error": 0.3902, "travel": 88.8}
+{"episode": 149, "eps": 0.02, "demand": "surge", "return": -332.1, "td_error": 0.3895, "travel": 97.0}
+{"episode": 150, "eps": 0.02, "demand": "surge", "return": -313.7, "td_error": 0.3806, "travel": 94.1, "validation": 92.9}
+{"episode": 151, "eps": 0.02, "demand": "uniform", "return": -139.1, "td_error": 0.3702, "travel": 84.3}
+{"episode": 152, "eps": 0.02, "demand": "surge", "return": -262.9, "td_error": 0.3701, "travel": 93.3}
+{"episode": 153, "eps": 0.02, "demand": "arterial", "return": -291.1, "td_error": 0.3657, "travel": 89.4}
+{"episode": 154, "eps": 0.02, "demand": "random", "return": -228.8, "td_error": 0.3659, "travel": 86.8}
+{"episode": 155, "eps": 0.02, "demand": "uniform", "return": -241.3, "td_error": 0.372, "travel": 87.7, "validation": 93.4}
+{"episode": 156, "eps": 0.02, "demand": "uniform", "return": -135.3, "td_error": 0.3732, "travel": 82.6}
+{"episode": 157, "eps": 0.02, "demand": "random", "return": -400.1, "td_error": 0.357, "travel": 94.2}
+{"episode": 158, "eps": 0.02, "demand": "random", "return": -495.9, "td_error": 0.3669, "travel": 95.6}
+{"episode": 159, "eps": 0.02, "demand": "arterial", "return": -399.2, "td_error": 0.3734, "travel": 94.2}
+{"episode": 160, "eps": 0.02, "demand": "uniform", "return": -229.6, "td_error": 0.3767, "travel": 87.0, "validation": 94.0}
+best validation 92.3 s vs Actuated 96.3 s; saved to models/smartsignal_nb.npz (143s)
